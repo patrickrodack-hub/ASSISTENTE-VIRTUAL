@@ -222,7 +222,7 @@ function loadOfficialIconImage(): Promise<HTMLImageElement | null> {
       resolve(img);
     };
     img.onerror = () => resolve(null);
-    img.src = '/pwa-192x192.png';
+    img.src = '/rodack-icon-v2-192.png';
   });
   return officialIconLoadPromise;
 }
@@ -230,16 +230,16 @@ function loadOfficialIconImage(): Promise<HTMLImageElement | null> {
 async function buildOfficialStatusFaviconDataUrl(
   status: FaviconStatus
 ): Promise<string> {
-  if (typeof document === 'undefined') return '/favicon-32x32.png';
+  if (typeof document === 'undefined') return '/rodack-icon-v2-32.png';
   const img = await loadOfficialIconImage();
-  if (!img) return '/favicon-32x32.png';
+  if (!img) return '/rodack-icon-v2-32.png';
 
   const size = 64;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return '/favicon-32x32.png';
+  if (!ctx) return '/rodack-icon-v2-32.png';
 
   // Rounded-square clipping for crisp modern browser tab presentation
   const radius = 12;
@@ -280,7 +280,7 @@ async function buildOfficialStatusFaviconDataUrl(
   try {
     return canvas.toDataURL('image/png');
   } catch {
-    return '/favicon-32x32.png';
+    return '/rodack-icon-v2-32.png';
   }
 }
 
@@ -615,8 +615,8 @@ export default function App() {
       try {
         new Notification(title, {
           body,
-          icon: '/pwa-192x192.png',
-          badge: '/pwa-192x192.png',
+          icon: '/rodack-icon-v2-192.png',
+          badge: '/rodack-icon-v2-192.png',
           tag: `rodack-ia-${Date.now()}`,
         });
       } catch {
@@ -2098,7 +2098,7 @@ export default function App() {
               className="font-display text-base sm:text-lg font-bold tracking-wider uppercase text-slate-900 dark:text-cyan-50 whitespace-nowrap shrink-0 flex items-center gap-2.5"
             >
               <img
-                src="/pwa-192x192.png"
+                src="/rodack-icon-v2-192.png"
                 alt="RODACK SISTEMA DE IA"
                 className="h-7 w-7 rounded-lg object-cover border border-cyan-400/50 shadow-[0_0_12px_rgba(34,211,238,0.35)] shrink-0"
               />

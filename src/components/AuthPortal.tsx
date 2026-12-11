@@ -163,7 +163,7 @@ export function AuthPortal({
         <div className="flex items-center gap-3">
           <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/55 bg-[#020106] shadow-[0_0_20px_rgba(34,211,238,0.35)]">
             <img
-              src="/pwa-192x192.png"
+              src="/rodack-icon-v2-192.png"
               alt="Ícone Oficial RODACK SISTEMA DE IA"
               className="h-full w-full rounded-xl object-cover"
             />

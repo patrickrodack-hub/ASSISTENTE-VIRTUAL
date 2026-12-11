@@ -90,7 +90,7 @@ export function PWAInstallButton() {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <img
-                    src="/pwa-192x192.png"
+                    src="/rodack-icon-v2-192.png"
                     alt="Ícone Oficial RODACK SISTEMA DE IA"
                     className="h-12 w-12 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_14px_rgba(34,211,238,0.28)] shrink-0"
                   />

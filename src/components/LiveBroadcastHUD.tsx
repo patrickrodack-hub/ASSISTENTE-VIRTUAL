@@ -1130,7 +1130,7 @@ export function LiveBroadcastHUD({
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-cyan-400/55 bg-[#020106] shadow-[0_0_18px_rgba(34,211,238,0.35)]">
             <img
-              src="/pwa-192x192.png"
+              src="/rodack-icon-v2-192.png"
               alt="Ícone Oficial RODACK IA"
               className="h-full w-full object-cover"
             />

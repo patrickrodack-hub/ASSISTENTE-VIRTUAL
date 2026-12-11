@@ -16,6 +16,12 @@
       "headers": [
         { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate" }
       ]
+    },
+    {
+      "source": "/(manifest\\.webmanifest|sw\\.js|favicon\\.ico|rodack-favicon-v2\\.ico|apple-touch-icon\\.png|pwa-.*\\.png|rodack-icon-.*\\.png)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
     }
   ],
   "rewrites": [
