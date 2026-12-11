@@ -161,8 +161,12 @@ export function AuthPortal({
       {/* Top Command Laboratory Telemetry Header */}
       <header className="relative z-20 mx-auto w-full max-w-6xl px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-4 border-b border-cyan-500/25">
         <div className="flex items-center gap-3">
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/50 bg-cyan-950/70 shadow-[0_0_20px_rgba(34,211,238,0.35)]">
-            <Cpu className="h-5 w-5 text-cyan-300" />
+          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/55 bg-[#020106] shadow-[0_0_20px_rgba(34,211,238,0.35)]">
+            <img
+              src="/pwa-192x192.png"
+              alt="Ícone Oficial RODACK SISTEMA DE IA"
+              className="h-full w-full rounded-xl object-cover"
+            />
             <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-cyan-400 animate-ping" />
             <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-cyan-300" />
           </div>

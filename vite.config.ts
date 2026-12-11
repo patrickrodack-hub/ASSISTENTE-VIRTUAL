@@ -12,7 +12,9 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
-          'icon.svg',
+          'favicon.ico',
+          'favicon-16x16.png',
+          'favicon-32x32.png',
           'apple-touch-icon.png',
           'pwa-192x192.png',
           'pwa-512x512.png',
@@ -24,8 +26,8 @@ export default defineConfig(() => {
           short_name: 'RODACK IA',
           description:
             'RODACK SISTEMA DE IA: Central autônoma com J.A.R.V.I.S., SEXTA-FEIRA e ULTRON para Patrick Pessoa com agenda, rotinas, clima, notícias ao vivo e execução em segundo plano.',
-          theme_color: '#080C14',
-          background_color: '#080C14',
+          theme_color: '#020106',
+          background_color: '#020106',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',
@@ -109,7 +111,7 @@ export default defineConfig(() => {
           ],
         },
         devOptions: {
-          enabled: false,
+          enabled: true,
           type: 'module',
         },
       }),

@@ -1128,8 +1128,12 @@ export function LiveBroadcastHUD({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-400/25 bg-gradient-to-r from-[#051226] via-[#071B36] to-[#051226] px-3 sm:px-4 py-2.5">
         {/* Left Brand */}
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-400/50 bg-cyan-500/15 shadow-[0_0_18px_rgba(34,211,238,0.35)]">
-            <Cpu className="h-5 w-5 text-cyan-300" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-cyan-400/55 bg-[#020106] shadow-[0_0_18px_rgba(34,211,238,0.35)]">
+            <img
+              src="/pwa-192x192.png"
+              alt="Ícone Oficial RODACK IA"
+              className="h-full w-full object-cover"
+            />
           </div>
           <div className="leading-tight min-w-0">
             <div className="flex items-center gap-2">

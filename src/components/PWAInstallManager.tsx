@@ -91,12 +91,12 @@ export function PWAInstallButton() {
                 <div className="flex items-center gap-3">
                   <img
                     src="/pwa-192x192.png"
-                    alt="Ícone Stark Lab"
-                    className="h-12 w-12 rounded-xl border border-slate-300 dark:border-slate-700 shrink-0"
+                    alt="Ícone Oficial RODACK SISTEMA DE IA"
+                    className="h-12 w-12 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_14px_rgba(34,211,238,0.28)] shrink-0"
                   />
                   <div>
                     <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
-                      Instalar Stark Lab no Celular
+                      Instalar RODACK IA no Dispositivo
                     </h3>
                     <p className="text-xs text-slate-600 dark:text-slate-400">
                       J.A.R.V.I.S. · SEXTA-FEIRA · ULTRON em tela cheia (PWA)

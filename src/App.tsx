@@ -205,7 +205,61 @@ function getInitialProactiveInterval(): number {
   return Number.isFinite(saved) && saved >= 0 ? saved : 10;
 }
 
-function buildStatusFaviconSvg(status: 'online' | 'speaking' | 'proactive' | 'paused'): string {
+type FaviconStatus = 'online' | 'speaking' | 'proactive' | 'paused';
+
+let cachedOfficialIconImg: HTMLImageElement | null = null;
+let officialIconLoadPromise: Promise<HTMLImageElement | null> | null = null;
+
+function loadOfficialIconImage(): Promise<HTMLImageElement | null> {
+  if (typeof window === 'undefined') return Promise.resolve(null);
+  if (cachedOfficialIconImg) return Promise.resolve(cachedOfficialIconImg);
+  if (officialIconLoadPromise) return officialIconLoadPromise;
+  officialIconLoadPromise = new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      cachedOfficialIconImg = img;
+      resolve(img);
+    };
+    img.onerror = () => resolve(null);
+    img.src = '/pwa-192x192.png';
+  });
+  return officialIconLoadPromise;
+}
+
+async function buildOfficialStatusFaviconDataUrl(
+  status: FaviconStatus
+): Promise<string> {
+  if (typeof document === 'undefined') return '/favicon-32x32.png';
+  const img = await loadOfficialIconImage();
+  if (!img) return '/favicon-32x32.png';
+
+  const size = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return '/favicon-32x32.png';
+
+  // Rounded-square clipping for crisp modern browser tab presentation
+  const radius = 12;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(radius, 0);
+  ctx.lineTo(size - radius, 0);
+  ctx.quadraticCurveTo(size, 0, size, radius);
+  ctx.lineTo(size, size - radius);
+  ctx.quadraticCurveTo(size, size, size - radius, size);
+  ctx.lineTo(radius, size);
+  ctx.quadraticCurveTo(0, size, 0, size - radius);
+  ctx.lineTo(0, radius);
+  ctx.quadraticCurveTo(0, 0, radius, 0);
+  ctx.closePath();
+  ctx.clip();
+  ctx.drawImage(img, 0, 0, size, size);
+  ctx.restore();
+
+  // Subtle status indicator dot in the top-right corner
   const dotColor =
     status === 'speaking'
       ? '#F59E0B'
@@ -214,15 +268,20 @@ function buildStatusFaviconSvg(status: 'online' | 'speaking' | 'proactive' | 'pa
       : status === 'online'
       ? '#10B981'
       : '#64748B';
-  const ringColor = status === 'speaking' ? '#F59E0B' : '#22D3EE';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <rect width="64" height="64" rx="16" fill="#040B12"/>
-    <circle cx="32" cy="32" r="22" fill="none" stroke="${ringColor}" stroke-width="3.5" stroke-dasharray="10 4"/>
-    <circle cx="32" cy="32" r="11" fill="${ringColor}" fill-opacity="0.25" stroke="${ringColor}" stroke-width="2.5"/>
-    <circle cx="32" cy="32" r="4.5" fill="#F8FAFC"/>
-    <circle cx="50" cy="14" r="8" fill="${dotColor}" stroke="#040B12" stroke-width="3"/>
-  </svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  ctx.beginPath();
+  ctx.arc(size - 11, 11, 9, 0, Math.PI * 2);
+  ctx.fillStyle = '#020106';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(size - 11, 11, 6, 0, Math.PI * 2);
+  ctx.fillStyle = dotColor;
+  ctx.fill();
+
+  try {
+    return canvas.toDataURL('image/png');
+  } catch {
+    return '/favicon-32x32.png';
+  }
 }
 
 export default function App() {
@@ -1378,17 +1437,29 @@ export default function App() {
       document.title = `RODACK SISTEMA DE IA · Comando Patrick Pessoa`;
     }
 
-    const linkEl = document.querySelector<HTMLLinkElement>("link[rel='icon']");
-    if (linkEl) {
-      const status = voice.isSpeaking
-        ? 'speaking'
-        : proactiveBanner
-        ? 'proactive'
-        : isDaemonActive
-        ? 'online'
-        : 'paused';
-      linkEl.href = buildStatusFaviconSvg(status);
-    }
+    const status: FaviconStatus = voice.isSpeaking
+      ? 'speaking'
+      : proactiveBanner
+      ? 'proactive'
+      : isDaemonActive
+      ? 'online'
+      : 'paused';
+
+    let cancelled = false;
+    void buildOfficialStatusFaviconDataUrl(status).then((iconHref) => {
+      if (cancelled) return;
+      const iconLinks = document.querySelectorAll<HTMLLinkElement>(
+        "link[rel='icon'], link[rel='shortcut icon']"
+      );
+      iconLinks.forEach((linkEl) => {
+        linkEl.type = 'image/png';
+        linkEl.href = iconHref;
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [voice.isSpeaking, proactiveBanner, isDaemonActive, liveIntel?.weather]);
 
   // Background Schedule, Routine & Autonomous Check-in Daemon Loop
@@ -2024,9 +2095,13 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveView('console')}
-              className="font-display text-base sm:text-lg font-bold tracking-wider uppercase text-slate-900 dark:text-cyan-50 whitespace-nowrap shrink-0 flex items-center gap-2"
+              className="font-display text-base sm:text-lg font-bold tracking-wider uppercase text-slate-900 dark:text-cyan-50 whitespace-nowrap shrink-0 flex items-center gap-2.5"
             >
-              <Cpu className="h-4 w-4 text-cyan-500 dark:text-cyan-300 shrink-0" />
+              <img
+                src="/pwa-192x192.png"
+                alt="RODACK SISTEMA DE IA"
+                className="h-7 w-7 rounded-lg object-cover border border-cyan-400/50 shadow-[0_0_12px_rgba(34,211,238,0.35)] shrink-0"
+              />
               <span>RODACK SISTEMA DE IA</span>
             </button>
 
